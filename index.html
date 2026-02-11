@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial;
+}
+
+/* Background */
+.bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+border:none;
+z-index:1;
+}
+
+/* Injector */
+.injector{
+position:fixed;
+top:120px;
+left:40px;
+width:220px;   /* halka increase */
+background:linear-gradient(180deg,#0b2c55,#05162c);
+border-radius:10px;
+box-shadow:0 0 20px #00bfff;
+color:white;
+z-index:999;
+border:1px solid #3ea6ff;
+}
+
+.header{
+padding:7px;
+font-weight:bold;
+display:flex;
+align-items:center;
+background:linear-gradient(90deg,#2f7bd1,#0a3a73);
+border-radius:10px 10px 0 0;
+cursor:move;
+font-size:12px;
+}
+
+.content{
+padding:10px;
+text-align:center;
+}
+
+.target{
+color:#00ffaa;
+font-size:10px;
+margin-bottom:8px;
+letter-spacing:1px;
+}
+
+.result{
+border:1px solid #2db7ff;
+border-radius:7px;
+padding:8px;
+font-size:18px;
+font-weight:bold;
+color:#ffd400;
+margin-bottom:8px;
+}
+
+.editable{
+outline:none;
+}
+
+.info{
+display:flex;
+justify-content:space-between;
+font-size:10px;
+margin-bottom:5px;
+}
+
+.btn{
+background:linear-gradient(180deg,#4aa3ff,#1a5fe0);
+padding:8px;
+border-radius:7px;
+font-weight:bold;
+margin-top:8px;
+font-size:11px;
+}
+
+</style>
+</head>
+
+<body>
+
+<iframe class="bg" src="https://www.rajastake4.com/#/register?invitationCode=785565316610"></iframe>
+
+<div class="injector" id="dragBox">
+
+<div class="header" id="dragHeader">Ai TOOL 2.0
+</div>
+
+<div class="content">
+
+<div class="target">TARGET SECURED</div>
+
+<div class="result editable" contenteditable="true">
+SMALL 0
+</div>
+
+<div class="info">
+<span>PERIOD:</span>
+<span class="editable" contenteditable="true">0569</span>
+</div>
+
+<div class="info">
+<span>LEVEL:</span>
+<span class="editable" contenteditable="true">1X</span>
+</div>
+
+<div class="btn">NEXT SYNC</div>
+
+</div>
+</div>
+
+<script>
+
+let box=document.getElementById("dragBox");
+let header=document.getElementById("dragHeader");
+
+let offsetX=0,offsetY=0,isDown=false;
+
+header.addEventListener("mousedown",startDrag);
+header.addEventListener("touchstart",startDrag);
+
+function startDrag(e){
+isDown=true;
+let evt=e.touches?e.touches[0]:e;
+offsetX=evt.clientX-box.offsetLeft;
+offsetY=evt.clientY-box.offsetTop;
+}
+
+document.addEventListener("mousemove",drag);
+document.addEventListener("touchmove",drag);
+
+function drag(e){
+if(!isDown)return;
+let evt=e.touches?e.touches[0]:e;
+box.style.left=(evt.clientX-offsetX)+"px";
+box.style.top=(evt.clientY-offsetY)+"px";
+}
+
+document.addEventListener("mouseup",()=>isDown=false);
+document.addEventListener("touchend",()=>isDown=false);
+
+</script>
+
+</body>
+</html>
